@@ -20,7 +20,7 @@ public class UserDAO {
         // Bản cơ bản so mật khẩu dạng thường. Phần nâng cao: băm SHA-256 rồi mới so.
         String sql = "SELECT * FROM users WHERE username = ? AND password = ?";
         try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+            PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, username);
             ps.setString(2, password);
             try (ResultSet rs = ps.executeQuery()) {
