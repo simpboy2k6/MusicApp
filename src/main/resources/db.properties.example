@@ -1,0 +1,8 @@
+# Copy file nay thanh "db.properties" (cung thu muc) roi sua user/password cho dung may minh.
+# db.properties da duoc .gitignore bo qua, nen moi nguoi giu cau hinh rieng, khong bi xung dot.
+# Neu khong co db.properties, chuong trinh dung dung cac gia tri duoi day.
+
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/music_web?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh
+db.user=root
+db.password=

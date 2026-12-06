@@ -1,0 +1,20 @@
+# Cau hinh CSDL rieng cua tung may
+src/main/resources/db.properties
+
+# Thu muc build
+target/
+build/
+bin/
+
+# File cua IDE
+.settings/
+.classpath
+.project
+.idea/
+*.iml
+nbproject/private/
+nb-configuration.xml
+
+# He dieu hanh
+.DS_Store
+Thumbs.db
