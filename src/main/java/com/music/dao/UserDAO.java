@@ -37,7 +37,7 @@ public class UserDAO {
                 return rs.next();
             }
         }
-        return false;
+        
     }
 
     // TODO (A): thêm tài khoản mới với quyền USER (đăng ký)
@@ -55,7 +55,7 @@ public class UserDAO {
 
     // TODO (A): lấy tài khoản theo id
     public User findById(int id) throws SQLException {
-        String sql = "SELECT * FROM users WHERE id = ?"
+        String sql = "SELECT * FROM users WHERE id = ?";
         try(Connection conn = DBConnection.getConnection();PreparedStatement ps=conn.prepareStatement(sql)){
             ps.setInt(1,id);
             try(ResultSet rs = ps.executeQuery()){
@@ -63,7 +63,7 @@ public class UserDAO {
                 else return null;
             }
         }
-        return null;
+        
     }
 
     // TODO (A): sửa họ tên, email (trang hồ sơ)
