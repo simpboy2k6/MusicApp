@@ -1,14 +1,25 @@
 <%@ page contentType="text/html; charset=UTF-8" %>
-<% request.setAttribute("pageTitle", "Chi tiết ca sĩ"); %>
+<%@ page import="com.music.model.Artist" %>
+<%
+    Artist artist = (Artist) request.getAttribute("artist");
+    request.setAttribute("pageTitle", artist.getName());
+%>
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
 
-<h1>Chi tiết ca sĩ</h1>
-<div class="todo">
-    <h3>Trang đang làm <span class="owner">C</span></h3>
-    <ul>
-        <li>Lấy <code>artist</code> và <code>songs</code> (bài hát của ca sĩ, dùng <code>SongDAO.findByArtist</code>).</li>
-        <li>Hiện ảnh, tên, quốc gia, tiểu sử; bên dưới là danh sách bài hát dạng thẻ như trang chủ.</li>
-    </ul>
+<div class="artist-header">
+    <div class="artist-avatar big"<% if (artist.getImage() != null && !artist.getImage().isEmpty()) { %> style="background-image: url('<%= ctx %>/media/<%= WebUtil.escape(artist.getImage()) %>')"<% } %>></div>
+    <div>
+        <h1><%= WebUtil.escape(artist.getName()) %></h1>
+        <% if (artist.getCountry() != null && !artist.getCountry().isEmpty()) { %>
+            <p class="song-meta">Quốc gia: <%= WebUtil.escape(artist.getCountry()) %></p>
+        <% } %>
+        <% if (artist.getBio() != null && !artist.getBio().isEmpty()) { %>
+            <p><%= WebUtil.escape(artist.getBio()).replace("\n", "<br>") %></p>
+        <% } %>
+    </div>
 </div>
+
+<h2>Bài hát của <%= WebUtil.escape(artist.getName()) %></h2>
+<jsp:include page="/WEB-INF/views/common/song-cards.jsp" />
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

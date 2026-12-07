@@ -1,6 +1,7 @@
 package com.music.controller;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -8,29 +9,55 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-/**
- * Phụ trách: C. Nằm dưới /user/* nên phải đăng nhập.
- * GET  /user/favorites                        -> danh sách bài yêu thích của mình (favorites.jsp)
- * POST /user/favorites action=add,    songId  -> thêm, xong quay lại trang bài hát
- * POST /user/favorites action=remove, songId  -> bỏ thích
- * Nút thích nằm trong common/favorite-button.jsp (B nhúng vào song-detail.jsp).
- */
+import com.music.dao.FavoriteDAO;
+import com.music.model.User;
+import com.music.util.WebUtil;
+
 @WebServlet("/user/favorites")
 public class FavoriteServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
 
+    private final FavoriteDAO favoriteDAO = new FavoriteDAO();
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        // TODO (C): FavoriteDAO.findSongsByUser(currentUser.getId())
-        req.getRequestDispatcher("/WEB-INF/views/favorites.jsp").forward(req, resp);
+        User currentUser = (User) req.getSession().getAttribute("currentUser");
+        try {
+            req.setAttribute("songs", favoriteDAO.findSongsByUser(currentUser.getId()));
+            req.getRequestDispatcher("/WEB-INF/views/favorites.jsp").forward(req, resp);
+        } catch (SQLException e) {
+            throw new ServletException(e);
+        }
     }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        // TODO (C)
-        resp.sendRedirect(req.getContextPath() + "/user/favorites");
+        User currentUser = (User) req.getSession().getAttribute("currentUser");
+        String action = req.getParameter("action");
+        int songId = WebUtil.parseInt(req.getParameter("songId"), -1);
+        String redirect = req.getParameter("redirect");
+
+        try {
+            if (songId > 0) {
+                if ("add".equals(action)) {
+                    favoriteDAO.add(currentUser.getId(), songId);
+                    req.getSession().setAttribute("flash", "Đã thêm vào danh sách yêu thích.");
+                } else if ("remove".equals(action)) {
+                    favoriteDAO.remove(currentUser.getId(), songId);
+                    req.getSession().setAttribute("flash", "Đã bỏ khỏi danh sách yêu thích.");
+                }
+            }
+        } catch (SQLException e) {
+            throw new ServletException(e);
+        }
+
+        if ("detail".equals(redirect) && songId > 0) {
+            resp.sendRedirect(req.getContextPath() + "/songs?id=" + songId);
+        } else {
+            resp.sendRedirect(req.getContextPath() + "/user/favorites");
+        }
     }
 }

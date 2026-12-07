@@ -1,32 +1,50 @@
 package com.music.dao;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 
 import com.music.model.Song;
 
-/**
- * Phụ trách: C.
- * Bảng favorites: (user_id, song_id) là khóa chính nên một user không thích trùng một bài.
- */
 public class FavoriteDAO {
 
-    // TODO (C): user đã thích bài này chưa (để hiện nút "Thích" hay "Bỏ thích")
+    private final SongDAO songDAO = new SongDAO();
+
     public boolean isFavorite(int userId, int songId) throws SQLException {
-        return false;
+        String sql = "SELECT 1 FROM favorites WHERE user_id = ? AND song_id = ?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            ps.setInt(2, songId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        }
     }
 
-    // TODO (C): thêm vào yêu thích. Gợi ý: INSERT IGNORE INTO favorites (user_id, song_id) VALUES (?, ?)
     public void add(int userId, int songId) throws SQLException {
+        String sql = "INSERT IGNORE INTO favorites (user_id, song_id) VALUES (?, ?)";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            ps.setInt(2, songId);
+            ps.executeUpdate();
+        }
     }
 
-    // TODO (C): bỏ yêu thích
     public void remove(int userId, int songId) throws SQLException {
+        String sql = "DELETE FROM favorites WHERE user_id = ? AND song_id = ?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            ps.setInt(2, songId);
+            ps.executeUpdate();
+        }
     }
 
-    // TODO (C): danh sách bài hát yêu thích của một user (JOIN songs, artists, genres)
     public List<Song> findSongsByUser(int userId) throws SQLException {
-        return new ArrayList<>();
+        return songDAO.findFavorites(userId);
     }
 }
