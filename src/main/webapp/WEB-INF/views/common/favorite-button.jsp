@@ -1,9 +1,30 @@
-<%-- Nút thích / bỏ thích, được song-detail.jsp nhúng bằng jsp:include. Phụ trách: C. --%>
-<section class="todo" style="margin-top: 16px;">
-    <h3>Nút yêu thích <span class="owner">C</span></h3>
-    <ul>
-        <li>Đã đăng nhập: form POST <code>/user/favorites</code> với <code>action=add</code> hoặc <code>remove</code> và <code>songId</code>.</li>
-        <li>Đổi chữ "Thích" / "Bỏ thích" theo <code>isFavorite</code> (SongServlet lấy bằng <code>FavoriteDAO.isFavorite</code>).</li>
-        <li>Chưa đăng nhập: ẩn nút hoặc hiện link đăng nhập.</li>
-    </ul>
-</section>
+<%@ page contentType="text/html; charset=UTF-8" %>
+<%@ page import="java.net.URLEncoder, java.nio.charset.StandardCharsets, com.music.model.Song, com.music.model.User" %>
+<%
+    String favCtx = request.getContextPath();
+    User favUser = (User) session.getAttribute("currentUser");
+    Song favSong = (Song) request.getAttribute("song");
+    Boolean favAttr = (Boolean) request.getAttribute("isFavorite");
+    boolean isFavorite = favAttr != null && favAttr;
+%>
+<% if (favSong != null) { %>
+<div class="favorite-box">
+    <% if (favUser == null) { 
+        String returnUrl = URLEncoder.encode("/songs?id=" + favSong.getId(), StandardCharsets.UTF_8.name());
+    %>
+        <a class="btn btn-outline" href="<%= favCtx %>/login?next=<%= returnUrl %>">♡ Yêu thích</a>
+    <% } else if (!favUser.isAdmin()) { %>
+        <form class="inline-form" method="post" action="<%= favCtx %>/user/favorites">
+            <input type="hidden" name="songId" value="<%= favSong.getId() %>">
+            <input type="hidden" name="redirect" value="detail">
+            <% if (isFavorite) { %>
+                <input type="hidden" name="action" value="remove">
+                <button class="btn btn-outline" type="submit">♥ Bỏ yêu thích</button>
+            <% } else { %>
+                <input type="hidden" name="action" value="add">
+                <button class="btn" type="submit">♡ Yêu thích</button>
+            <% } %>
+        </form>
+    <% } %>
+</div>
+<% } %>
