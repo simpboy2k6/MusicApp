@@ -12,11 +12,8 @@ import java.util.UUID;
 import javax.servlet.http.Part;
 
 /**
- * Lưu file upload vào AppConfig.UPLOAD_DIR. Phụ trách: Hào (Hoàng dùng lại cho ảnh ca sĩ).
+ * Lưu file upload vào AppConfig.UPLOAD_DIR.
  * Tên file được đổi thành chuỗi ngẫu nhiên để không trùng và không có dấu/khoảng trắng.
- *
- * Cách dùng trong Servlet (Servlet phải có @MultipartConfig, form phải có enctype="multipart/form-data"):
- *   String fileName = UploadUtil.save(req.getPart("image"), UploadUtil.IMAGE_TYPES);
  */
 public final class UploadUtil {
 

@@ -15,7 +15,7 @@ import com.music.model.User;
 import com.music.util.WebUtil;
 
 /**
- * Phụ trách: Khoa. Nằm dưới /user/* nên AuthFilter đã bắt đăng nhập.
+ * Nằm dưới /user/* nên AuthFilter đã bắt đăng nhập.
  * GET  /user/profile                   -> trang hồ sơ (profile.jsp), dữ liệu: profile
  * POST /user/profile action=update     -> sửa họ tên, email
  * POST /user/profile action=password   -> đổi mật khẩu (phải nhập đúng mật khẩu cũ)

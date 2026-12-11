@@ -73,7 +73,6 @@ INSERT INTO users (username, password, full_name, email, role) VALUES
 INSERT INTO genres (name) VALUES ('Pop'), ('Ballad'), ('Rap'), ('Rock'), ('Indie');
 
 -- Ca si va bai hat mau de trang chu co du lieu.
--- Ca nhom thay bang du lieu that (it nhat 5 ca si, 15 bai hat).
 INSERT INTO artists (name, country, bio) VALUES
   ('Nghệ sĩ mẫu 1', 'Việt Nam', 'Tiểu sử mẫu, thay bằng nội dung thật.'),
   ('Nghệ sĩ mẫu 2', 'Hàn Quốc', 'Tiểu sử mẫu, thay bằng nội dung thật.');

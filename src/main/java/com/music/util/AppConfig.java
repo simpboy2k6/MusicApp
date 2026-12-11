@@ -6,11 +6,7 @@ public final class AppConfig {
     private AppConfig() {
     }
 
-    /**
-     * Thư mục lưu file nhạc và ảnh upload (B dùng cho upload và MediaServlet).
-     * Đặt NGOÀI project để Eclipse không xóa mất khi Clean/Publish lại.
-     * Mỗi máy có thể đổi đường dẫn này cho phù hợp, ví dụ "D:/music-uploads".
-     */
+    /** Thư mục lưu file nhạc và ảnh upload, đặt ngoài project để không bị xóa khi build lại. */
     public static final String UPLOAD_DIR = System.getProperty("user.home") + "/music-uploads";
 
     /** Số bài hát hiện trên trang chủ. */

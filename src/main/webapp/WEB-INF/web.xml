@@ -11,7 +11,6 @@
     <!--
         Servlet khai bao bang @WebServlet trong code, KHONG khai bao o day.
         Filter khai bao o day vi web.xml quyet dinh THU TU chay: Encoding -> Auth -> Admin.
-        File nay chi A sua.
     -->
 
     <filter>

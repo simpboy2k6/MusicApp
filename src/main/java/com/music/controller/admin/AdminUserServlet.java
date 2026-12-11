@@ -15,7 +15,6 @@ import com.music.model.User;
 import com.music.util.WebUtil;
 
 /**
- * Phụ trách: Khoa.
  * GET  /admin/users                        -> danh sách tài khoản (admin/user-list.jsp)
  * POST /admin/users action=role,   id, role -> đổi quyền USER/ADMIN
  * POST /admin/users action=delete, id       -> xóa tài khoản

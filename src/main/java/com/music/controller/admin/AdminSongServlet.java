@@ -18,7 +18,7 @@ import com.music.util.UploadUtil;
 import com.music.util.WebUtil;
 
 /**
- * Phụ trách: Hào. Cùng cách làm với AdminGenreServlet, thêm phần upload file nhạc và ảnh bìa.
+ * Quản lý bài hát (admin), có upload file nhạc và ảnh bìa.
  *
  * GET  /admin/songs                       -> danh sách (admin/song-list.jsp)
  * GET  /admin/songs?action=add            -> form thêm (admin/song-form.jsp)
@@ -41,7 +41,7 @@ public class AdminSongServlet extends HttpServlet {
     private static final int ER_NO_REFERENCED_ROW = 1452;
 
     private final SongDAO songDAO = new SongDAO();
-    private final ArtistDAO artistDAO = new ArtistDAO();   // của Hoàng: cần findAll cho ô chọn ca sĩ
+    private final ArtistDAO artistDAO = new ArtistDAO();
     private final GenreDAO genreDAO = new GenreDAO();
 
     @Override

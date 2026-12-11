@@ -1,10 +1,10 @@
 -- =========================================================
---  MusicWeb - Du lieu mau de demo (phu trach: Hao)
+--  MusicWeb - Du lieu mau de demo
 --  6 ca si, 16 bai hat, dung du 5 the loai Pop, Ballad, Rap, Rock, Indie.
 --
 --  Cach chay: chay database.sql truoc, sau do chay file nay
 --  (MySQL Workbench: File > Open SQL Script; phpMyAdmin: tab Import).
---  File nay chi THEM du lieu, khong xoa CSDL; rieng ca si/bai hat "mau" cua khung se bi xoa.
+--  File nay chi THEM du lieu, khong xoa CSDL; rieng ca si/bai hat "mau" cua database.sql se bi xoa.
 --  Ca si va the loai duoc tim theo ten, nen khong phu thuoc vao id.
 --
 --  File nhac va anh bia KHONG nam trong file nay: vao trang Quan ly bai hat,
@@ -13,7 +13,7 @@
 SET NAMES utf8mb4;
 USE music_web;
 
--- Bo du lieu "mau" cua khung project
+-- Bo ca si/bai hat "mau" cua database.sql
 DELETE FROM songs WHERE title LIKE 'Bài hát mẫu%';
 DELETE FROM artists WHERE name LIKE 'Nghệ sĩ mẫu%';
 

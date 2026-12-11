@@ -14,7 +14,7 @@ import com.music.model.Genre;
 import com.music.util.WebUtil;
 
 /**
- * ===== SERVLET MẪU: thêm / sửa / xóa đầy đủ. B và C copy cách làm này cho bài hát, ca sĩ. =====
+ * Quản lý thể loại (admin).
  *
  * GET  /admin/genres                     -> danh sách (genre-list.jsp)
  * GET  /admin/genres?action=add          -> form thêm (genre-form.jsp)

@@ -17,7 +17,6 @@ import javax.servlet.http.HttpServletResponse;
 import com.music.util.AppConfig;
 
 /**
- * Phụ trách: Hào.
  * GET /media/ten-file.mp3 -> đọc file trong AppConfig.UPLOAD_DIR và trả về cho trình duyệt.
  * Có hỗ trợ header Range để kéo được thanh tua của thẻ <audio>.
  */

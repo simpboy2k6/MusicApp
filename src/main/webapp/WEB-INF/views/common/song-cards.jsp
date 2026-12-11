@@ -1,9 +1,4 @@
-<%--
-    Lưới thẻ bài hát dùng chung (trang chủ, danh sách bài hát, chi tiết ca sĩ, tìm kiếm).
-    Cách dùng: Servlet đặt request attribute "songs" (List<Song>), trong JSP viết
-        <jsp:include page="/WEB-INF/views/common/song-cards.jsp" />
-    Phụ trách: Hào.
---%>
+<%-- Lưới thẻ bài hát dùng chung (trang chủ, danh sách bài hát, chi tiết ca sĩ, tìm kiếm). --%>
 <%@ page import="java.util.List, com.music.model.Song, com.music.util.WebUtil" %>
 <%
     String ctx = request.getContextPath();

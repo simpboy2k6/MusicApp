@@ -1,9 +1,6 @@
 <%--
-    Phần đầu trang dùng chung. Mỗi trang nhúng bằng:
-        <% request.setAttribute("pageTitle", "Tên trang"); %>
-        <%@ include file="/WEB-INF/views/common/header.jsp" %>
+    Phần đầu trang dùng chung, các trang nhúng bằng <%@ include %>.
     Sau khi nhúng, trang dùng được 2 biến: ctx (context path) và currentUser (null nếu chưa đăng nhập).
-    File này chỉ A sửa. Ai cần thêm mục menu thì nhắn A.
 --%>
 <%@ page import="com.music.model.User, com.music.util.WebUtil" %>
 <%

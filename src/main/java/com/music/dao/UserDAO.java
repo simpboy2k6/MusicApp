@@ -9,15 +9,10 @@ import java.util.List;
 
 import com.music.model.User;
 
-/**
- * Phụ trách: A.
- * findByLogin đã viết xong để đăng nhập chạy được ngay; các hàm còn lại viết theo mẫu GenreDAO.
- */
 public class UserDAO {
 
     /** Đúng tên đăng nhập và mật khẩu thì trả về User, sai thì trả về null. */
     public User findByLogin(String username, String password) throws SQLException {
-        // Bản cơ bản so mật khẩu dạng thường. Phần nâng cao: băm SHA-256 rồi mới so.
         String sql = "SELECT * FROM users WHERE username = ? AND password = ?";
         try (Connection con = DBConnection.getConnection();PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, username);
@@ -28,7 +23,7 @@ public class UserDAO {
         }
     }
 
-    // TODO (A): kiểm tra tên đăng nhập đã có chưa (dùng khi đăng ký)
+    /** Kiểm tra tên đăng nhập đã có chưa (dùng khi đăng ký). */
     public boolean existsUsername(String username) throws SQLException {
         String sql = "SELECT 1 FROM users WHERE username = ?";
         try (Connection con = DBConnection.getConnection();PreparedStatement ps = con.prepareStatement(sql)) {
@@ -40,7 +35,7 @@ public class UserDAO {
         
     }
 
-    // TODO (A): thêm tài khoản mới với quyền USER (đăng ký)
+    /** Thêm tài khoản mới với quyền USER (đăng ký). */
     public void insert(User user) throws SQLException {
         String sql = "INSERT INTO users (username, password, full_name, email, role) VALUES (?, ?, ?, ?, ?)";
         try (Connection con = DBConnection.getConnection();PreparedStatement ps = con.prepareStatement(sql)) {
@@ -53,7 +48,7 @@ public class UserDAO {
         }
     }
 
-    // TODO (A): lấy tài khoản theo id
+    /** Lấy tài khoản theo id. */
     public User findById(int id) throws SQLException {
         String sql = "SELECT * FROM users WHERE id = ?";
         try(Connection conn = DBConnection.getConnection();PreparedStatement ps=conn.prepareStatement(sql)){
@@ -66,7 +61,7 @@ public class UserDAO {
         
     }
 
-    // TODO (A): sửa họ tên, email (trang hồ sơ)
+    /** Sửa họ tên, email (trang hồ sơ). */
     public boolean updateProfile(User user) throws SQLException {
         String sql = "UPDATE users SET full_name = ?, email = ? WHERE id = ?";
         try (Connection con = DBConnection.getConnection();PreparedStatement ps = con.prepareStatement(sql)) {
@@ -86,7 +81,8 @@ public class UserDAO {
             }
         }
     }
-    // TODO (A): đổi mật khẩu
+
+    /** Đổi mật khẩu. */
     public boolean updatePassword(int userId, String newPassword) throws SQLException {
         String sql = "UPDATE users SET password = ? WHERE id = ?";
         try (Connection con = DBConnection.getConnection();PreparedStatement ps = con.prepareStatement(sql)) {
@@ -96,7 +92,7 @@ public class UserDAO {
         }
     }
 
-    // TODO (A): danh sách tài khoản cho admin
+    /** Danh sách tài khoản cho trang quản trị. */
     public List<User> findAll() throws SQLException {
         String sql = "SELECT * FROM users ORDER BY id";
         List<User> list = new ArrayList<>();
@@ -111,7 +107,7 @@ public class UserDAO {
         return list;
     }
 
-    // TODO (A): admin đổi quyền USER/ADMIN
+    /** Admin đổi quyền USER/ADMIN. */
     public boolean updateRole(int userId, String role) throws SQLException {
         String sql = "UPDATE users SET role = ? WHERE id = ?";
         try (Connection con = DBConnection.getConnection();PreparedStatement ps = con.prepareStatement(sql)) {
@@ -121,7 +117,7 @@ public class UserDAO {
         }
     }
 
-    // TODO (A): admin xóa tài khoản (không cho tự xóa chính mình)
+    /** Admin xóa tài khoản. */
     public boolean delete(int userId) throws SQLException {
         String sql = "DELETE FROM users WHERE id = ?";
         try (Connection con = DBConnection.getConnection();PreparedStatement ps = con.prepareStatement(sql)) {
