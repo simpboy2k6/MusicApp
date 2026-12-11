@@ -9,12 +9,6 @@ import java.util.List;
 
 import com.music.model.Genre;
 
-/**
- * ===== DAO MẪU: cả nhóm làm theo cách viết của file này =====
- * - Mỗi hàm tự mở và tự đóng kết nối bằng try-with-resources.
- * - Luôn dùng PreparedStatement với dấu ?, không nối chuỗi SQL với dữ liệu người dùng nhập.
- * - Ném SQLException ra ngoài để Servlet quyết định báo lỗi gì cho người dùng.
- */
 public class GenreDAO {
 
     public List<Genre> findAll() throws SQLException {

@@ -17,12 +17,8 @@ import com.music.model.User;
 import com.music.util.WebUtil;
 
 /**
- * Phụ trách: Hào.
  * GET /songs        -> danh sách bài hát (song-list.jsp), dữ liệu: songs
  * GET /songs?id=5   -> chi tiết + nghe nhạc (song-detail.jsp), dữ liệu: song, comments, isFavorite
- *
- * comments lấy bằng CommentDAO.findBySong (của Khoa), isFavorite bằng FavoriteDAO.isFavorite (của Hoàng).
- * Khi hai hàm đó chưa viết xong, chúng trả về danh sách rỗng / false nên trang vẫn chạy bình thường.
  */
 @WebServlet("/songs")
 public class SongServlet extends HttpServlet {
@@ -30,8 +26,8 @@ public class SongServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     private final SongDAO songDAO = new SongDAO();
-    private final CommentDAO commentDAO = new CommentDAO();     // của Khoa
-    private final FavoriteDAO favoriteDAO = new FavoriteDAO();  // của Hoàng
+    private final CommentDAO commentDAO = new CommentDAO();
+    private final FavoriteDAO favoriteDAO = new FavoriteDAO();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)

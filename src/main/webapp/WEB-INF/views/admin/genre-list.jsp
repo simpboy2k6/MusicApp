@@ -1,4 +1,3 @@
-<%-- ===== TRANG MẪU: danh sách có nút Sửa / Xóa. Copy cho bài hát (B), ca sĩ (C), tài khoản (A). ===== --%>
 <%@ page contentType="text/html; charset=UTF-8" %>
 <%@ page import="java.util.List, com.music.model.Genre" %>
 <% request.setAttribute("pageTitle", "Quản lý thể loại"); %>

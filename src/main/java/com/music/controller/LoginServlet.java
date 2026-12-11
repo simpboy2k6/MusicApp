@@ -14,10 +14,7 @@ import com.music.dao.UserDAO;
 import com.music.model.User;
 import com.music.util.WebUtil;
 
-/**
- * Đăng nhập. Đã chạy được để cả nhóm vào được trang admin ngay từ đầu.
- * Phụ trách: A (sửa giao diện, thêm băm mật khẩu ở phần nâng cao).
- */
+/** Đăng nhập; xong thì quay lại trang trước đó (tham số next) hoặc về trang chủ. */
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 

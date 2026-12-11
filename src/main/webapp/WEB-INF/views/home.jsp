@@ -1,4 +1,4 @@
-<%-- Trang chủ: các bài hát mới thêm (HomeServlet gửi sang "songs"). Phụ trách: Hào. --%>
+<%-- Trang chủ: các bài hát mới thêm (HomeServlet gửi sang "songs"). --%>
 <%@ page contentType="text/html; charset=UTF-8" %>
 <% request.setAttribute("pageTitle", "Trang chủ"); %>
 <%@ include file="/WEB-INF/views/common/header.jsp" %>

@@ -1,4 +1,4 @@
-<%-- Một form dùng chung cho Thêm và Sửa bài hát, có upload file nhạc và ảnh bìa. Phụ trách: Hào. --%>
+<%-- Một form dùng chung cho Thêm và Sửa bài hát, có upload file nhạc và ảnh bìa. --%>
 <%@ page contentType="text/html; charset=UTF-8" %>
 <%@ page import="java.util.List, com.music.model.Song, com.music.model.Artist, com.music.model.Genre" %>
 <%

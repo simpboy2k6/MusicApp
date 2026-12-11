@@ -8,8 +8,7 @@ public final class WebUtil {
 
     /**
      * Đổi các ký tự đặc biệt HTML (&lt; &gt; &amp; " ') để in dữ liệu người dùng nhập ra trang
-     * mà không bị chèn mã (XSS). Trong JSP luôn in dữ liệu từ CSDL qua hàm này:
-     *   <%= WebUtil.escape(song.getTitle()) %>
+     * mà không bị chèn mã (XSS).
      */
     public static String escape(String s) {
         if (s == null) {

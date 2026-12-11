@@ -16,7 +16,7 @@ import com.music.model.User;
 import com.music.util.WebUtil;
 
 /**
- * Phụ trách: Khoa. Chỉ nhận POST, xong thì quay lại trang chi tiết bài hát (#comments).
+ * Chỉ nhận POST, xong thì quay lại trang chi tiết bài hát (#comments).
  * POST /user/comments action=add,    songId, content
  * POST /user/comments action=edit,   id, content   (chỉ người viết được sửa)
  * POST /user/comments action=delete, id            (người viết hoặc admin được xóa)

@@ -1,4 +1,4 @@
-<%-- Danh sách bài hát cho admin, có nút Sửa / Xóa. Phụ trách: Hào. --%>
+<%-- Danh sách bài hát cho admin, có nút Sửa / Xóa. --%>
 <%@ page contentType="text/html; charset=UTF-8" %>
 <%@ page import="java.util.List, com.music.model.Song" %>
 <% request.setAttribute("pageTitle", "Quản lý bài hát"); %>

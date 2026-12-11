@@ -14,10 +14,6 @@ import java.util.Properties;
  *
  * Cấu hình đọc từ src/main/resources/db.properties (copy từ db.properties.example).
  * Không có file đó thì dùng giá trị mặc định: localhost:3306/music_web, user root, mật khẩu rỗng.
- *
- * Cách dùng trong DAO (try-with-resources tự đóng kết nối):
- *   try (Connection con = DBConnection.getConnection();
- *        PreparedStatement ps = con.prepareStatement("SELECT ...")) { ... }
  */
 public final class DBConnection {
 

@@ -12,10 +12,7 @@ import javax.servlet.http.HttpServletResponse;
 import com.music.dao.SongDAO;
 import com.music.util.AppConfig;
 
-/**
- * Trang chủ. Đã chạy được: lấy các bài mới nhất từ CSDL rồi chuyển sang home.jsp.
- * B phụ trách làm đẹp thêm (bài theo thể loại, bài nghe nhiều...).
- */
+/** Trang chủ: lấy các bài hát mới nhất từ CSDL rồi chuyển sang home.jsp. */
 @WebServlet("/home")
 public class HomeServlet extends HttpServlet {
 

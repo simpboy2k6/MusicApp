@@ -9,7 +9,7 @@ import java.util.List;
 
 import com.music.model.Comment;
 
-/** Phụ trách: Khoa. Bảng comments: id, user_id, song_id, content, created_at. */
+/** Bảng comments: id, user_id, song_id, content, created_at. */
 public class CommentDAO {
 
     /** Bình luận của một bài hát, mới nhất trước, kèm username người viết. */

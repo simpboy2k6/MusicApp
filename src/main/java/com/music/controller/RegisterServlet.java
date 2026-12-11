@@ -15,7 +15,6 @@ import com.music.model.User;
 import com.music.util.WebUtil;
 
 /**
- * Phụ trách: A.
  * GET  /register -> form đăng ký (register.jsp)
  * POST /register -> kiểm tra dữ liệu, tên đăng nhập chưa có thì UserDAO.insert, xong chuyển về /login
  */

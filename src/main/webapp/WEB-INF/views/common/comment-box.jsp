@@ -1,5 +1,5 @@
 <%--
-    Khung bình luận, được song-detail.jsp nhúng bằng jsp:include. Phụ trách: Khoa.
+    Khung bình luận, được song-detail.jsp nhúng bằng jsp:include.
     Cần request attribute: song, comments (SongServlet đã đặt sẵn).
     Bấm "Sửa" sẽ mở /songs?id=...&editComment=<id>, khi đó bình luận đó hiện thành ô sửa.
 --%>

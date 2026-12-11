@@ -1,4 +1,4 @@
-<%-- Chi tiết bài hát + trình phát nhạc (SongServlet gửi sang "song"). Phụ trách: Hào. --%>
+<%-- Chi tiết bài hát + trình phát nhạc (SongServlet gửi sang "song"). --%>
 <%@ page contentType="text/html; charset=UTF-8" %>
 <%@ page import="com.music.model.Song" %>
 <%
@@ -31,12 +31,10 @@
             <p><%= WebUtil.escape(song.getDescription()).replace("\n", "<br>") %></p>
         <% } %>
 
-        <%-- Nút yêu thích: Hoàng viết --%>
         <jsp:include page="/WEB-INF/views/common/favorite-button.jsp" />
     </div>
 </div>
 
-<%-- Khung bình luận: Khoa viết --%>
 <jsp:include page="/WEB-INF/views/common/comment-box.jsp" />
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

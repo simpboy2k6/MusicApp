@@ -1,4 +1,4 @@
-<%-- ===== TRANG MẪU: một form dùng chung cho Thêm và Sửa. Có id > 0 là đang sửa. ===== --%>
+<%-- Một form dùng chung cho Thêm và Sửa thể loại. Có id > 0 là đang sửa. --%>
 <%@ page contentType="text/html; charset=UTF-8" %>
 <%@ page import="com.music.model.Genre" %>
 <%

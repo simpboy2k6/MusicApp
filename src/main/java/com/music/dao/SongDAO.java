@@ -10,10 +10,6 @@ import java.util.List;
 
 import com.music.model.Song;
 
-/**
- * Phụ trách: Hào (riêng findByArtist, search, findFavorites: Hoàng).
- * Viết theo mẫu GenreDAO: mỗi hàm tự mở/đóng kết nối, luôn dùng PreparedStatement.
- */
 public class SongDAO {
 
     /** Phần SELECT dùng chung: lấy kèm tên ca sĩ và tên thể loại. */
@@ -53,7 +49,7 @@ public class SongDAO {
         }
     }
 
-    /** (Hoàng) Các bài hát của một ca sĩ, dùng cho trang chi tiết ca sĩ. */
+    /** Các bài hát của một ca sĩ, dùng cho trang chi tiết ca sĩ. */
     public List<Song> findByArtist(int artistId) throws SQLException {
         String sql = SELECT_WITH_NAMES + "WHERE s.artist_id = ? ORDER BY s.release_year DESC, s.title";
         try (Connection con = DBConnection.getConnection();
@@ -64,7 +60,7 @@ public class SongDAO {
     }
 
     /**
-     * (Hoàng) Tìm theo từ khóa (trong tên bài hoặc tên ca sĩ) và thể loại.
+     * Tìm theo từ khóa (trong tên bài hoặc tên ca sĩ) và thể loại.
      * keyword rỗng = không lọc theo chữ; genreId = 0 = mọi thể loại.
      */
     public List<Song> search(String keyword, int genreId) throws SQLException {
@@ -82,7 +78,7 @@ public class SongDAO {
         }
     }
 
-    /** (Hoàng) Các bài hát một user đã thích, thích gần nhất xếp trước. */
+    /** Các bài hát một user đã thích, thích gần nhất xếp trước. */
     public List<Song> findFavorites(int userId) throws SQLException {
         String sql = SELECT_WITH_NAMES
                 + "JOIN favorites f ON f.song_id = s.id "

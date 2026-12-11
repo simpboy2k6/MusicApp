@@ -1,4 +1,4 @@
-<%-- Danh sách tất cả bài hát (SongServlet gửi sang "songs"). Phụ trách: Hào. --%>
+<%-- Danh sách tất cả bài hát (SongServlet gửi sang "songs"). --%>
 <%@ page contentType="text/html; charset=UTF-8" %>
 <% request.setAttribute("pageTitle", "Bài hát"); %>
 <%@ include file="/WEB-INF/views/common/header.jsp" %>

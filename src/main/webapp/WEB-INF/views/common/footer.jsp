@@ -1,4 +1,4 @@
-<%-- Phần cuối trang dùng chung. Nhúng bằng <%@ include file="/WEB-INF/views/common/footer.jsp" %>. Chỉ A sửa. --%>
+<%-- Phần cuối trang dùng chung. --%>
 </main>
 <footer class="site-footer">
     <div class="container">MusicWeb · Bài tập nhóm JSP-Servlet theo MVC</div>

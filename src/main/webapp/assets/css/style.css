@@ -1,6 +1,5 @@
 /* =========================================================
-   MusicWeb - CSS dùng chung. Chỉ A sửa file này;
-   ai cần thêm style riêng thì báo A hoặc thêm vào cuối file theo đúng mục của mình.
+   MusicWeb - CSS dùng chung
    ========================================================= */
 
 :root {
@@ -283,27 +282,6 @@ h2 {
     font-size: 13px;
 }
 
-/* ---------- Ô "đang làm" của trang chưa xong ---------- */
-.todo {
-    border: 2px dashed #c4b5fd;
-    background: #faf5ff;
-    border-radius: var(--radius);
-    padding: 16px 20px;
-}
-
-.todo h3 {
-    margin-top: 0;
-}
-
-.todo .owner {
-    display: inline-block;
-    background: var(--primary);
-    color: var(--white);
-    border-radius: 999px;
-    padding: 2px 10px;
-    font-size: 13px;
-}
-
 .empty {
     text-align: center;
     padding: 48px 0;
@@ -314,7 +292,7 @@ h2 {
     color: var(--muted);
 }
 
-/* ===== Khoa: hồ sơ, bình luận ===== */
+/* ---------- Hồ sơ, bình luận ---------- */
 .two-cols {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -389,7 +367,7 @@ h2 {
     font: inherit;
 }
 
-/* ===== Hào: chi tiết bài hát, trình phát nhạc ===== */
+/* ---------- Chi tiết bài hát, trình phát nhạc ---------- */
 .song-detail {
     display: grid;
     grid-template-columns: 260px 1fr;
@@ -422,7 +400,7 @@ h2 {
     }
 }
 
-/* ===== Hoàng: ca sĩ, tìm kiếm, yêu thích ===== */
+/* ---------- Ca sĩ, tìm kiếm, yêu thích ---------- */
 .artist-card {
     display: block;
     text-align: center;
